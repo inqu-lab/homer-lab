@@ -1,0 +1,104 @@
+.intel,
+.intel .panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.intel .panel {
+  padding: clamp(14px, 1.6vw, 24px);
+}
+.intel .panel .row h2 {
+  margin-right: auto;
+}
+.intel-values,
+.intel-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(124px, 1fr));
+  gap: 14px;
+  align-items: end;
+}
+.intel-values {
+  border-block: 1px solid var(--line);
+  padding-block: 14px;
+}
+.intel-values > div,
+.intel-form label {
+  display: grid;
+  gap: 5px;
+}
+.intel-values strong {
+  font-size: clamp(16px, 1.4vw, 22px);
+  letter-spacing: -0.4px;
+}
+.intel label,
+.intel p {
+  color: var(--muted);
+  font-size: 12px;
+}
+.intel label input,
+.intel label select {
+  color: var(--text);
+}
+.intel .row input[type='number'] {
+  width: 82px;
+  margin-left: 6px;
+}
+.intel .panel .purple {
+  color: var(--purple);
+}
+.intel .panel .amber {
+  color: var(--amber);
+}
+.intel-table {
+  overflow: auto;
+  max-height: 430px;
+  white-space: nowrap;
+}
+.intel-table table {
+  width: 100%;
+}
+.intel-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface);
+}
+.intel details > * + * {
+  margin-top: 12px;
+}
+.intel summary {
+  color: var(--blue);
+  font-size: 13px;
+}
+.intel-bars {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: 4px;
+  height: 140px;
+  margin: 4px 0 25px;
+}
+.intel-bars div {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+}
+.intel-bars small {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+.intel-bars i {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  background: var(--blue);
+  border-radius: 3px 3px 0 0;
+}
+.intel meter {
+  accent-color: var(--blue);
+}
+@media (max-width: 800px) {
+  .intel-bars div:nth-child(even) small {
+    display: none;
+  }
+}

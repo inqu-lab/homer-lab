@@ -1,0 +1,68 @@
+.ver-root .details button[aria-pressed='true'] {
+  color: var(--blue);
+  background: var(--elevated);
+}
+.ver-select select {
+  flex: 1 1 190px;
+}
+.ver-root .split {
+  margin: 12px 0;
+}
+.ver-card {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.ver-card + .ver-card {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.ver-side {
+  background: var(--bg);
+  padding: 14px;
+  min-width: 0;
+  border-left: 3px solid var(--line);
+  border-radius: 7px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  align-content: start;
+}
+.ver-before {
+  border-color: var(--red);
+}
+.ver-after {
+  border-color: var(--green);
+}
+.ver-side summary {
+  color: var(--muted);
+  font-size: 12px;
+}
+.ver-edit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 8px;
+}
+.ver-edit code:first-child {
+  margin-right: auto;
+}
+.ver-edit code {
+  min-width: 0;
+}
+.ver-root table {
+  table-layout: fixed;
+}
+.ver-root td,
+.ver-root th {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .ver-select select {
+    flex-basis: 100%;
+  }
+  .ver-root td,
+  .ver-root th {
+    padding: 10px 6px;
+  }
+}

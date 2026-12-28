@@ -1,0 +1,160 @@
+.sim-lab {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  color: var(--text);
+  font-size: 13px;
+}
+.sim-lab .panel {
+  padding: clamp(14px, 1.4vw, 22px);
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.sim-lab p,
+.sim-bar {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 0;
+}
+.sim-lab h2 {
+  color: var(--text);
+  font-size: 15px;
+}
+.sim-lab .sim-warn,
+.sim-lab [role='alert'] {
+  color: var(--amber);
+}
+.sim-bar,
+.sim-safety,
+.sim-key,
+.sim-check {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.sim-bar > h2,
+.sim-check {
+  margin-right: auto;
+}
+.sim-safety,
+.sim-key,
+.sim-check {
+  gap: 6px;
+}
+.sim-safety,
+.sim-current td {
+  color: var(--purple);
+}
+.sim-current,
+.sim-safety,
+.sim-lab .btn[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--purple) 9%, transparent);
+}
+.sim-lab .btn[aria-pressed='true'] {
+  border-color: var(--purple);
+  color: var(--purple);
+}
+.sim-safety {
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-weight: 600;
+}
+.sim-key i {
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--blue);
+}
+.sim-key i + i {
+  background: var(--purple);
+  margin-left: 10px;
+}
+.sim-chart {
+  height: 256px;
+  width: 100%;
+}
+.sim-scroll {
+  overflow-x: auto;
+}
+.sim-scroll table {
+  white-space: nowrap;
+  width: 100%;
+}
+.sim-scroll td {
+  font-variant-numeric: tabular-nums;
+}
+.sim-lab select,
+.sim-lab input,
+.sim-lab textarea {
+  max-width: 100%;
+  min-width: 0;
+}
+.sim-lab input[type='checkbox'] {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--purple);
+}
+.sim-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 12px;
+}
+.sim-fields label {
+  display: grid;
+  font-size: 12px;
+  color: var(--muted);
+  gap: 6px;
+  min-width: 0;
+}
+.sim-fields input,
+.sim-fields select {
+  width: 100%;
+}
+.sim-fields label:first-child {
+  grid-column: span 2;
+}
+@media (max-width: 600px) {
+  .sim-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sim-lab .sim-bar > h2 {
+    width: 100%;
+  }
+}
+.sim-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 14px;
+}
+.sim-editor > div,
+.sim-editor label {
+  display: grid;
+  gap: 8px;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+}
+.sim-editor > div {
+  grid-template-rows: repeat(2, 1fr);
+}
+.sim-editor textarea {
+  width: 100%;
+  min-height: 135px;
+  height: 100%;
+  font: 12px/1.5 var(--mono);
+  resize: vertical;
+  white-space: pre;
+  overflow: auto;
+}
+.sim-editor > label textarea {
+  min-height: 320px;
+}
+@media (max-width: 720px) {
+  .sim-editor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

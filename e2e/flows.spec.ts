@@ -1,0 +1,33 @@
+import { test, expect } from '@playwright/test'
+
+test('inspect Advanced Flow structure and compare conflicting routes', async ({ page }) => {
+  await page.goto('/#explorer')
+  await page.getByRole('button', { name: /AF02 – Ljushysteres/ }).click()
+  const cards = page.locator('.fl-tile')
+  await expect(cards).toHaveCount(7)
+  await cards.filter({ hasText: '300 second' }).getByRole('button').click()
+  await expect(page.getByText('Valt kort · delayDark')).toBeVisible()
+  await page.getByLabel('Layout', { exact: true }).selectOption('auto')
+  await expect(cards).toHaveCount(7)
+  await page.getByRole('button', { name: 'Flow-analys', exact: true }).click()
+  await expect(page.getByRole('heading', { name: /Möjlig styrkonflikt · TV-lampa/ })).toBeVisible()
+  await expect(page.locator('.fl-route')).toHaveCount(3)
+  await expect(page.locator('.fl-route').first()).toContainText('ManuellVardagsrum')
+  await page.locator('.fl-route').first().getByRole('button').click()
+  await expect(cards).toHaveCount(3)
+})
+
+test('simulate removal and export visible graph without applying changes', async ({ page }) => {
+  await page.goto('/#dependencies')
+  await page.getByRole('searchbox', { name: 'Sök resurs' }).fill('Närvaro · Vardagsrum')
+  await page.getByRole('button', { name: 'Virtuell borttagning' }).click()
+  await expect(page.locator('.fl-notice')).toContainText('Inga ändringar')
+  await expect(page.locator('.fl-path')).toContainText('TV-lampa')
+  const download = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'SVG', exact: true }).click()
+  expect((await download).suggestedFilename()).toMatch(/\.svg$/)
+  await page.getByRole('button', { name: 'Avsluta simulering' }).click()
+  await expect(page.locator('.fl-head')).toContainText('Närvaro · Vardagsrum')
+  await page.getByRole('button', { name: 'Diagnostik', exact: true }).click()
+  await expect(page.locator('.fl-diagnostics')).toContainText('Låg batterinivå')
+})

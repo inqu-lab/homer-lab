@@ -1,0 +1,12 @@
+# Digital Twin
+
+The first visit creates a **schematic** from reported zones and device associations. Positions, shapes and floor grouping are layout assumptions. A plan with flat zones is grouped on one canvas. Editing is local to Homey Lab. Changes never relocate real Homey resources. Separate mode databases keep demo plans separate from live plans.
+
+1. Select a floor, data layer or individual device. Zoom with the buttons and drag to pan. The device selector includes unplaced devices. Inspect a marker to see capabilities with available timestamps, including missing values.
+2. In edit mode, upload a PNG, JPEG or SVG. Images are rendered as images, without inserting markup into the DOM. The limit is 2.8 MB per image and about 5.5 MB for all images combined. Plans and images are private local database contents. Keep deployment access restricted.
+3. Draw a room with three or more clicks, assign its name and finish. The overlay supports simple polygons, without validation of self-intersection. Remove unwanted generated polygons. Drag device markers or select **Place** and click. Moving to a different floor removes the previous placement. Rotate in 45° increments.
+4. For approximate coverage, enter the physical width of the **entire** canvas in meters, including any margins, and the assumed sensor radius in meters. Select an eligible motion or presence sensor. The rendered circle is geometric and has no wall or occlusion model.
+5. Save explicitly to persist plans. Cancel to discard the current edits. Up to 20 floors can be saved. Edits are last-writer-wins. New devices may need manual placement once a plan is saved.
+6. Select history or open `#twin?<epoch-ms>` to view values reconstructed by the same state endpoint as Time Machine. The playback step is five minutes. Floor geometry always comes from today's plan, even when device records and readings come from the past. No available snapshot means no historical markers. A retained value is the last known reading, not a guarantee of uninterrupted sampling. Check individual timestamps.
+
+The 2D plan includes overview, lighting, temperature, humidity, presence, energy, doors and diagnostics layers with a subset of recognized capabilities. Values are shortened on the map and expanded in the inspector. Precise radar coordinates, simulation comparison, cleaning demand, 3D geometry, multiple calibration points, building survey accuracy and collision-free layouts for very dense plans are outside this implementation. Unit checks live in `tests/twin.test.ts`.

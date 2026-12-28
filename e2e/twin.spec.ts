@@ -1,0 +1,22 @@
+import { test, expect } from '@playwright/test'
+
+test('inspect device markers, replay history and discard placement edits', async ({ page }) => {
+  await page.goto('/#twin')
+  const panel = page.locator('.twin')
+  const lamp = panel.getByRole('button', { name: 'TV-lampa', exact: true })
+  await expect(lamp).toBeVisible()
+  await lamp.click()
+  await expect(panel.locator('.tw-reading').first()).toContainText('onoff')
+  await panel.getByRole('button', { name: 'Historik', exact: true }).click()
+  await expect(panel.locator('.tw-history')).toContainText('· v')
+  await expect(lamp).toBeVisible()
+  await expect(panel.getByRole('button', { name: 'Redigera' })).toHaveCount(0)
+  await panel.getByRole('button', { name: 'Visa nuläge' }).click()
+  await panel.getByRole('button', { name: 'Redigera' }).click()
+  await panel.getByRole('button', { name: '0°', exact: true }).click()
+  await expect(panel.getByRole('button', { name: '45°', exact: true })).toBeVisible()
+  await panel.getByRole('button', { name: 'Ny våning' }).click()
+  await expect(lamp).toHaveCount(0)
+  await panel.getByRole('button', { name: 'Avbryt', exact: true }).click()
+  await expect(lamp).toBeVisible()
+})
